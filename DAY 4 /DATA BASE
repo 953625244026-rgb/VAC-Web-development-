@@ -1,0 +1,17 @@
+-- Create Faculty Table
+CREATE TABLE Faculty (
+    Faculty_ID INT PRIMARY KEY,
+    Faculty_Name VARCHAR(50),
+    Department VARCHAR(50),
+    Salary DECIMAL(10,2)
+);
+
+-- Insert Records
+INSERT INTO Faculty VALUES
+(101, 'Arun', 'CSE', 35000.00),
+(102, 'Priya', 'ECE', 40000.00),
+(103, 'Kumar', 'IT', 45000.00),
+(104, 'Divya', 'CSBS', 38000.00);
+
+-- Display Table
+SELECT * FROM Faculty;
