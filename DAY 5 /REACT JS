@@ -1,0 +1,435 @@
+
+import React, { useState } from "react";
+
+function App() {
+  const [you, setYou] = useState(0);
+  const [computer, setComputer] = useState(0);
+  const [ties, setTies] = useState(0);
+  const [userChoice, setUserChoice] = useState("❔");
+  const [computerChoice, setComputerChoice] = useState("❔");
+  const [message, setMessage] = useState("Let's Start the Battle!");
+  const [thinking, setThinking] = useState(false);
+  const [light, setLight] = useState(false);
+  const [result, setResult] = useState("");
+
+  const choices = [
+    { name: "Rock", emoji: "✊" },
+    { name: "Paper", emoji: "✋" },
+    { name: "Scissors", emoji: "✌️" }
+  ];
+
+  const finished = you >= 5 || computer >= 5;
+
+  function play(choice) {
+    if (thinking || finished) return;
+
+    setThinking(true);
+    setResult("");
+
+    setUserChoice(
+      choices.find(item => item.name === choice).emoji
+    );
+    setComputerChoice("🤔");
+    setMessage("Computer is thinking...");
+
+    setTimeout(() => {
+      const comp = choices[
+        Math.floor(Math.random() * 3)
+      ];
+
+      setComputerChoice(comp.emoji);
+
+      if (choice === comp.name) {
+        setMessage("🤝 It's a Tie!");
+        setTies(t => t + 1);
+        setResult("tie");
+      }
+      else if (
+        (choice === "Rock" && comp.name === "Scissors") ||
+        (choice === "Paper" && comp.name === "Rock") ||
+        (choice === "Scissors" && comp.name === "Paper")
+      ) {
+        setMessage("🎉 Amazing! You Won!");
+        setYou(s => s + 1);
+        setResult("win");
+      }
+      else {
+        setMessage("💻 Computer Won!");
+        setComputer(s => s + 1);
+        setResult("lose");
+      }
+
+      setThinking(false);
+    }, 1200);
+  }
+
+  function resetGame() {
+    setYou(0);
+    setComputer(0);
+    setTies(0);
+    setUserChoice("❔");
+    setComputerChoice("❔");
+    setMessage("Let's Start the Battle!");
+    setThinking(false);
+    setResult("");
+  }
+
+  return (
+    <div style={{
+      minHeight: "100vh",
+      padding: "30px 12px",
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+      fontFamily: "Arial",
+      background: light
+        ? "linear-gradient(135deg,#f9d5e5,#c5e8f7,#d9ccff)"
+        : "linear-gradient(-45deg,#09091f,#171044,#28105b,#081c3d)",
+      backgroundSize: "400% 400%",
+      animation: "gradient 10s ease infinite",
+      color: light ? "#28204b" : "white",
+      position: "relative",
+      overflow: "hidden"
+    }}>
+
+      <style>{`
+        @keyframes gradient {
+          0% {background-position:0% 50%}
+          50% {background-position:100% 50%}
+          100% {background-position:0% 50%}
+        }
+
+        @keyframes float {
+          0% {transform:translateY(0) scale(1);opacity:.2}
+          50% {transform:translateY(-100px) scale(1.5);opacity:.8}
+          100% {transform:translateY(0) scale(1);opacity:.2}
+        }
+
+        @keyframes appear {
+          from {opacity:0;transform:translateY(30px)}
+          to {opacity:1;transform:translateY(0)}
+        }
+
+        @keyframes bounce {
+          to {transform:translateY(-10px) rotate(10deg)}
+        }
+
+        @keyframes pop {
+          0% {transform:scale(0)}
+          70% {transform:scale(1.3)}
+          100% {transform:scale(1)}
+        }
+
+        @keyframes shake {
+          25% {transform:translateX(-6px)}
+          50% {transform:translateX(6px)}
+          75% {transform:translateX(-6px)}
+        }
+
+        @keyframes glow {
+          to {box-shadow:0 0 30px #26ff9a}
+        }
+
+        @keyframes dots {
+          to {transform:translateY(-8px)}
+        }
+
+        button {
+          transition:all .3s ease;
+        }
+
+        button:disabled {
+          opacity:.5;
+          cursor:not-allowed;
+        }
+
+        .move:hover:not(:disabled) {
+          transform:translateY(-10px) scale(1.08);
+          filter:brightness(1.2);
+          box-shadow:0 0 25px rgba(255,255,255,.5);
+        }
+
+        .move:hover span {
+          transform:rotate(15deg) scale(1.2);
+        }
+      `}</style>
+
+      {Array.from({ length: 7 }).map((_, i) => (
+        <div key={i} style={{
+          position: "absolute",
+          width: 55,
+          height: 55,
+          border: "2px solid rgba(255,255,255,.2)",
+          borderRadius: "50%",
+          left: `${i * 15}%`,
+          top: `${(i * 17) % 90}%`,
+          animation: `float ${5 + i}s infinite`
+        }} />
+      ))}
+
+      <div style={{
+        position: "relative",
+        zIndex: 1,
+        width: "100%",
+        maxWidth: 580,
+        padding: 25,
+        textAlign: "center",
+        borderRadius: 25,
+        background: light
+          ? "rgba(255,255,255,.8)"
+          : "rgba(255,255,255,.09)",
+        border: "1px solid rgba(255,255,255,.3)",
+        boxShadow: "0 15px 50px rgba(0,0,0,.4)",
+        backdropFilter: "blur(15px)",
+        animation: "appear 1s ease"
+      }}>
+
+        <div style={{
+          display: "flex",
+          justifyContent: "space-between"
+        }}>
+          <span style={{ fontSize: 32 }}>🎮</span>
+
+          <button
+            onClick={() => setLight(!light)}
+            style={{
+              padding: "9px 15px",
+              border: "none",
+              borderRadius: 20,
+              cursor: "pointer"
+            }}
+          >
+            {light ? "🌙 Dark" : "☀️ Light"}
+          </button>
+        </div>
+
+        <h1 style={{
+          color: light ? "#673ab7" : "#f9d976",
+          fontSize: 27,
+          textShadow: light ? "none" : "0 0 15px orange"
+        }}>
+          ROCK PAPER SCISSORS
+        </h1>
+
+        <p style={{ letterSpacing: 2 }}>
+          ✨ THE ULTIMATE BATTLE ARENA ✨
+        </p>
+
+        <div style={{
+          display: "flex",
+          justifyContent: "space-around",
+          alignItems: "center",
+          padding: 15,
+          margin: "25px 0",
+          borderRadius: 18,
+          background: "rgba(0,0,0,.2)"
+        }}>
+          <div>
+            <span style={{ fontSize: 30 }}>👤</span>
+            <h1 style={{ color: "#ffda75" }}>{you}</h1>
+            <b>YOU</b>
+          </div>
+
+          <h2 style={{ color: "#ff8cfa" }}>VS</h2>
+
+          <div>
+            <span style={{ fontSize: 30 }}>🤖</span>
+            <h1 style={{ color: "#ffda75" }}>{computer}</h1>
+            <b>COMPUTER</b>
+          </div>
+        </div>
+
+        <div style={{
+          height: 8,
+          background: "rgba(255,255,255,.2)",
+          borderRadius: 20,
+          overflow: "hidden"
+        }}>
+          <div style={{
+            width: `${(you + computer) * 10}%`,
+            height: "100%",
+            background: "linear-gradient(90deg,#00e5ff,#ff4de1)",
+            transition: "width .5s"
+          }} />
+        </div>
+
+        <p style={{ fontSize: 12, letterSpacing: 2 }}>
+          FIRST TO 5 CHALLENGE
+        </p>
+
+        <div style={{
+          padding: 15,
+          margin: "20px 0",
+          borderRadius: 20,
+          background: "rgba(0,0,0,.2)",
+          animation: result === "win"
+            ? "glow 1s infinite alternate"
+            : result === "lose" ? "shake .4s" : "none"
+        }}>
+          <h2 style={{ color: "#ffe18c" }}>
+            {message}
+          </h2>
+
+          <div style={{
+            display: "flex",
+            justifyContent: "space-around",
+            alignItems: "center"
+          }}>
+            <div>
+              <div style={{
+                fontSize: 55,
+                animation: "pop .5s"
+              }}>{userChoice}</div>
+              <p>YOUR MOVE</p>
+            </div>
+
+            <b style={{ color: "#ffb84d" }}>⚡ VS ⚡</b>
+
+            <div>
+              <div style={{
+                fontSize: 55,
+                animation: thinking
+                  ? "bounce .4s infinite alternate"
+                  : "pop .5s"
+              }}>{computerChoice}</div>
+              <p>COMPUTER MOVE</p>
+            </div>
+          </div>
+        </div>
+
+        <h3>CHOOSE YOUR WEAPON</h3>
+
+        <div style={{
+          display: "flex",
+          justifyContent: "center",
+          gap: 10,
+          flexWrap: "wrap",
+          margin: "20px 0"
+        }}>
+          {choices.map(item => (
+            <button
+              key={item.name}
+              className="move"
+              disabled={thinking || finished}
+              onClick={() => play(item.name)}
+              style={{
+                flex: "1 1 100px",
+                maxWidth: 145,
+                padding: 15,
+                border: "2px solid white",
+                borderRadius: 18,
+                color: "white",
+                fontWeight: "bold",
+                cursor: "pointer",
+                background:
+                  item.name === "Rock"
+                    ? "linear-gradient(135deg,#ff7043,#e53935)"
+                    : item.name === "Paper"
+                    ? "linear-gradient(135deg,#2196f3,#3949ab)"
+                    : "linear-gradient(135deg,#ab47bc,#6a1b9a)"
+              }}
+            >
+              <span style={{
+                display: "block",
+                fontSize: 35,
+                marginBottom: 8
+              }}>
+                {item.emoji}
+              </span>
+              {item.name}
+              <small style={{
+                display: "block",
+                marginTop: 7
+              }}>SELECT</small>
+            </button>
+          ))}
+        </div>
+
+        {thinking && (
+          <p style={{ color: "#ffe18c" }}>
+            ⏳ Computer is thinking...
+          </p>
+        )}
+
+        {finished && (
+          <div style={{
+            color: "#ffda75",
+            padding: 15,
+            animation: "appear .5s"
+          }}>
+            <h2>
+              {you >= 5
+                ? "🏆 CHAMPION! YOU WON!"
+                : "🤖 COMPUTER WINS!"}
+            </h2>
+            <button
+              onClick={resetGame}
+              style={{
+                padding: 12,
+                border: "none",
+                borderRadius: 20,
+                cursor: "pointer"
+              }}
+            >
+              Play Again
+            </button>
+          </div>
+        )}
+
+        <div style={{
+          display: "flex",
+          justifyContent: "space-around",
+          flexWrap: "wrap",
+          margin: "25px 0",
+          padding: 12,
+          borderRadius: 15,
+          background: "rgba(0,0,0,.2)"
+        }}>
+          <div>
+            🤝
+            <h3>{ties}</h3>
+            <small>TIES</small>
+          </div>
+
+          <div>
+            🏆
+            <h3>{Math.max(you, computer)}</h3>
+            <small>TOP SCORE</small>
+          </div>
+
+          <div>
+            🎯
+            <h3>{you + computer + ties}</h3>
+            <small>ROUNDS</small>
+          </div>
+        </div>
+
+        <button
+          onClick={resetGame}
+          style={{
+            padding: "13px 30px",
+            border: "none",
+            borderRadius: 25,
+            background: "linear-gradient(90deg,#ff416c,#ff4b2b)",
+            color: "white",
+            fontWeight: "bold",
+            cursor: "pointer"
+          }}
+        >
+          ↻ RESET GAME
+        </button>
+
+        <p style={{
+          fontSize: 12,
+          marginTop: 25,
+          letterSpacing: 2
+        }}>
+          MADE WITH ❤️ HAPPY GAMING
+        </p>
+
+      </div>
+    </div>
+  );
+}
+
+export default App;
